@@ -1,8 +1,7 @@
 -- =============================================
 -- 征信数据表结构
--- 共625个字段，分为13个表
--- 表1-12：每个表50个字段
--- 表13：25个字段
+-- 注意：原始字段列表缺少序号576-579，实际共621个字段
+-- 分为13个表：表1-12各50个字段，表13为21个字段
 -- =============================================
 
 -- 表1：基础信息及账户信息（字段1-50）
@@ -113,7 +112,6 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_02 (
     bad_dbt_flg_balance VARCHAR(255) COMMENT '呆账余额',
     ciji_cnt BIGINT COMMENT '次级次数',
     crd_serious_dft_stat BIGINT COMMENT '任一一笔贷记卡或准贷记卡的账户状态为银行止付或司法追偿',
-    dbxx_cnt BIGINT COMMENT '低保救助记录次数',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='征信数据表02-贷款额度及余额信息';
@@ -121,6 +119,7 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_02 (
 -- 表3：异常状态及担保信息（字段101-150）
 CREATE TABLE IF NOT EXISTS pboc_credit_info_03 (
     id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
+    dbxx_cnt BIGINT COMMENT '低保救助记录次数',
     dc_zc_cnt_cf BIGINT COMMENT '保证人代偿次数',
     dc_zq_cnt BIGINT COMMENT '担保人第三方代偿_展期_以资抵债_借新还旧次数',
     dongjie_cnt BIGINT COMMENT '冻结次数',
@@ -137,7 +136,7 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_03 (
     pboc_yzdz_cnt BIGINT COMMENT '以资抵债数量',
     tsjy_cnt BIGINT COMMENT '特殊交易数量',
     wjfl_loan_yc_flag VARCHAR(255) COMMENT '贷款五级分类非正常',
-    xzcf_cnt_2 BIGINT COMMENT '人行行政处罚次数',
+    xzcf_cnt_116 BIGINT COMMENT '人行行政处罚次数',
     account_status_bad_cnt_cf BIGINT COMMENT '呆账账户数',
     account_status_bad_cnt_cf1 BIGINT COMMENT '贷记卡有支付冻结止付司法追偿的账户数',
     pbc_recovered_cnt BIGINT COMMENT '被追偿信息笔数',
@@ -170,7 +169,6 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_03 (
     dft_cnt_total BIGINT COMMENT '历史逾期总次数',
     max_delinquency_amount1 VARCHAR(255) COMMENT '单月最高逾期金额_现金贷B',
     pboc_od_ac_mamt_all VARCHAR(255) COMMENT '单月最高逾期金额总额',
-    pboc_od_ac_tmon BIGINT COMMENT '逾期汇总表中贷记卡逾期月份数',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='征信数据表03-异常状态及担保信息';
@@ -178,6 +176,7 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_03 (
 -- 表4：逾期信息1（字段151-200）
 CREATE TABLE IF NOT EXISTS pboc_credit_info_04 (
     id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
+    pboc_od_ac_tmon BIGINT COMMENT '逾期汇总表中贷记卡逾期月份数',
     pboc_od_ac3_tmtc BIGINT COMMENT '贷记卡账户单月平均逾期月数',
     pboc_od_ac_mamt VARCHAR(255) COMMENT '单月最高逾期金额',
     pboc_hit_od BIGINT COMMENT '是否命中逾期',
@@ -227,8 +226,6 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_04 (
     weight_overdue_month_24m_rate DOUBLE COMMENT '信贷近24个月加权逾期月数比例',
     lt24_M4_card_cnt BIGINT COMMENT '贷记卡近24个月M4+逾期次数',
     lt24_M4_loan_cnt BIGINT COMMENT '贷款近24个月M4+逾期次数',
-    lt24_max_ovd_cnt BIGINT COMMENT '贷款及贷记卡近24个月最大逾期次数',
-    lt24_od_cnt BIGINT COMMENT '贷款贷记卡近24个月最大逾期数字',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='征信数据表04-逾期信息1';
@@ -236,6 +233,8 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_04 (
 -- 表5：逾期信息2及查询信息1（字段201-250）
 CREATE TABLE IF NOT EXISTS pboc_credit_info_05 (
     id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
+    lt24_max_ovd_cnt BIGINT COMMENT '贷款及贷记卡近24个月最大逾期次数',
+    lt24_od_cnt BIGINT COMMENT '贷款贷记卡近24个月最大逾期数字',
     M2_overdue_count_24m BIGINT COMMENT '近2年M2及以上的逾期次数',
     special_dft_36 BIGINT COMMENT '任一一笔贷款或信用卡含已结清贷款已注销贷记卡准贷记卡近36个月的还款明细存在Z或G或D记录',
     M3_last_month_semi_crd BIGINT COMMENT '准贷记卡还款情况逾期月份大于等于3的次数',
@@ -284,8 +283,6 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_05 (
     pboc_report_time VARCHAR(255) COMMENT '征信报告时间',
     pboc_census_district_id VARCHAR(255) COMMENT '征信身份证前6位',
     pboc_age BIGINT COMMENT '年龄',
-    account_cnt BIGINT COMMENT '总账户数',
-    pboc_ac_far_tg_2 BIGINT COMMENT '首个账户开户距今时间',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='征信数据表05-逾期信息2及查询信息1';
@@ -293,7 +290,9 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_05 (
 -- 表6：账户时间及额度信息（字段251-300）
 CREATE TABLE IF NOT EXISTS pboc_credit_info_06 (
     id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
-    pboc_cc_ac_far_tg_2 BIGINT COMMENT '信用卡首个账户开户距今时间',
+    account_cnt BIGINT COMMENT '总账户数',
+    pboc_ac_far_tg_250 BIGINT COMMENT '首个账户开户距今时间',
+    pboc_cc_ac_far_tg_251 BIGINT COMMENT '信用卡首个账户开户距今时间',
     pboc_cc2_ac_far_tg BIGINT COMMENT '贷记卡首个账户开户距今时间',
     pboc_ln_ac_far_tg BIGINT COMMENT '贷款首个账户开户距今时间',
     pboc_card_history BIGINT COMMENT '首次信用卡发放时长',
@@ -340,9 +339,6 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_06 (
     pboc_d1_cnt_24m BIGINT COMMENT '贷款账户计数_24个月内',
     pboc_cc2_cur_cnt BIGINT COMMENT '未销户贷记卡计数',
     pboc_r2ast2_cnt BIGINT COMMENT '销户贷记卡计数',
-    pboc_d1r1r4bk1_cnt BIGINT COMMENT '商业银行贷款账户计数(包含D1 R1 R4贷款)',
-    pboc_d1r1r4bk1_cnt_7d BIGINT COMMENT '商业银行贷款账户计数_7天内(包含D1 R1 R4贷款)',
-    pboc_d1r1r4bk1_cnt_14d BIGINT COMMENT '商业银行贷款账户计数_14天内(包含D1 R1 R4贷款)',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='征信数据表06-账户时间及额度信息';
@@ -350,6 +346,9 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_06 (
 -- 表7：贷款账户计数信息（字段301-350）
 CREATE TABLE IF NOT EXISTS pboc_credit_info_07 (
     id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
+    pboc_d1r1r4bk1_cnt BIGINT COMMENT '商业银行贷款账户计数(包含D1 R1 R4贷款)',
+    pboc_d1r1r4bk1_cnt_7d BIGINT COMMENT '商业银行贷款账户计数_7天内(包含D1 R1 R4贷款)',
+    pboc_d1r1r4bk1_cnt_14d BIGINT COMMENT '商业银行贷款账户计数_14天内(包含D1 R1 R4贷款)',
     pboc_d1r1r4bk1_cnt_1m BIGINT COMMENT '商业银行贷款账户计数_1个月内(包含D1 R1 R4贷款)',
     pboc_d1r1r4bk1_cnt_3m BIGINT COMMENT '商业银行贷款账户计数_3个月内(包含D1 R1 R4贷款)',
     pboc_d1r1r4bk1_cnt_6m BIGINT COMMENT '商业银行贷款账户计数_6个月内(包含D1 R1 R4贷款)',
@@ -372,7 +371,7 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_07 (
     pboc_d1r1r4ml_cnt_6m BIGINT COMMENT '小额贷款公司贷款账户计数_6个月内(包含D1 R1 R4贷款)',
     pboc_d1r1r4ml_cnt_12m BIGINT COMMENT '小额贷款公司贷款账户计数_12个月内(包含D1 R1 R4贷款)',
     pboc_d1r1r4ml_cnt_24m BIGINT COMMENT '小额贷款公司贷款账户计数_24个月内(包含D1 R1 R4贷款)',
-    new_guar_loan_org_2 BIGINT COMMENT '近12月新增信用担保贷款机构数',
+    new_guar_loan_org_323 BIGINT COMMENT '近12月新增信用担保贷款机构数',
     pboc_cftd1_pt DOUBLE COMMENT '消费金融公司贷款占比',
     pboc_cftd1_p24m DOUBLE COMMENT '消费金融公司贷款占比_24个月',
     pboc_d1tp2_cnt_12m BIGINT COMMENT '个人经营性贷款账户计数_12个月内',
@@ -384,12 +383,12 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_07 (
     pboc_acst2td1_pt DOUBLE COMMENT '结清贷款占比(D1)',
     pboc_d1stn2_mibl_24m VARCHAR(255) COMMENT '未结清贷款余额最小值_24个月',
     pboc_d1r1r4_lst_map VARCHAR(255) COMMENT '贷款每月真实还款(包含D1 R1 R4贷款)',
-    credit_used_rate_2 DOUBLE COMMENT '信用卡透支率',
+    credit_used_rate_335 DOUBLE COMMENT '信用卡透支率',
     last6_credit_used_rate DOUBLE COMMENT '信用卡近6个月平均使用率',
     balance_used_rate_last_mon DOUBLE COMMENT '未销户贷记卡当月使用率（使用贷记卡汇总表计算）',
     balance_used_avg_6_months_rate DOUBLE COMMENT '未销户贷记卡平均六个月使用率（使用贷记卡汇总表计算）',
-    credit_loan_month_need_pay_total_2 VARCHAR(255) COMMENT '未结清信用贷款总月供金额',
-    month_debit_amt_2 VARCHAR(255) COMMENT '月负债金额',
+    credit_loan_month_need_pay_total_339 VARCHAR(255) COMMENT '未结清信用贷款总月供金额',
+    month_debit_amt_340 VARCHAR(255) COMMENT '月负债金额',
     nocar_house_fund_amount VARCHAR(255) COMMENT '除房贷车贷余额(分子)',
     pboc_d1r1r4_lst_mnp VARCHAR(255) COMMENT '贷款每月应还款(包含D1 R1 R4贷款)',
     pboc_d1stn2_mibl_12m VARCHAR(255) COMMENT '未结清贷款余额最小值_12个月',
@@ -397,9 +396,6 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_07 (
     pboc_d1r1r4stn2_tbl_24m VARCHAR(255) COMMENT '未结清贷款余额总_24个月(包含D1 R1 R4贷款)',
     not_paid_credit_balance VARCHAR(255) COMMENT '未结清信用贷款总余额',
     PBOC_D1STN2_TBL_3M BIGINT COMMENT '未结清贷款余额总_3个月',
-    pboc_cc2_cur_utt_2 DOUBLE COMMENT '未销户贷记卡余额占比',
-    pboc_d1r1r4stn2_avbl_12m VARCHAR(255) COMMENT '未结清贷款余额平均值_12个月(包含D1 R1 R4贷款)',
-    loan_used_rate_2 DOUBLE COMMENT '贷款使用率(D1 R1 R4)=在贷余额/放款金额',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='征信数据表07-贷款账户计数信息';
@@ -407,6 +403,9 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_07 (
 -- 表8：余额比例及逾期统计（字段351-400）
 CREATE TABLE IF NOT EXISTS pboc_credit_info_08 (
     id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
+    pboc_cc2_cur_utt_348 DOUBLE COMMENT '未销户贷记卡余额占比',
+    pboc_d1r1r4stn2_avbl_12m VARCHAR(255) COMMENT '未结清贷款余额平均值_12个月(包含D1 R1 R4贷款)',
+    loan_used_rate_350 DOUBLE COMMENT '贷款使用率(D1 R1 R4)=在贷余额/放款金额',
     nocar_house_fund_amount_3m_rate DOUBLE COMMENT '除房贷车贷余额占比（未结清贷款：近3月余额/在贷总额）',
     pboc_dft_mamt_12m VARCHAR(255) COMMENT '12月内逾期最大额度',
     pboc_dft_mamt_6m VARCHAR(255) COMMENT '6月内逾期最大额度',
@@ -415,8 +414,8 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_08 (
     pboc_sptrans_t1_cnt BIGINT COMMENT '提前结清计数',
     pboc_sptrans_t2_cnt BIGINT COMMENT '提前还款计数',
     n_cnt_crd_24m_rate DOUBLE COMMENT '贷记卡近24个月正常还款比例',
-    high_overdraft_min_pay_cnt_2 BIGINT COMMENT '高透支最低还款张数',
-    pboc_od_ac_mamt_2 VARCHAR(255) COMMENT '单月最高逾期金额',
+    high_overdraft_min_pay_cnt_359 BIGINT COMMENT '高透支最低还款张数',
+    pboc_od_ac_mamt_360 VARCHAR(255) COMMENT '单月最高逾期金额',
     dft_cnt_loan_6m_onloan BIGINT COMMENT '近6个月贷款逾期次数',
     DFT_CNT_TOTAL BIGINT COMMENT '历史总逾期次数',
     DFT_CNT_6M BIGINT COMMENT '近6个月逾期次数',
@@ -454,9 +453,6 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_08 (
     dft_cnt_loan_24m_onloan BIGINT COMMENT '近24个月贷款逾期次数',
     pboc_inqr3_cnt_12m BIGINT COMMENT '担保资格审查查询计数_12个月',
     pboc_inqog1_cnt_12m BIGINT COMMENT '商业银行查询计数_12个月',
-    pboc_inq_sf_ct1m BIGINT COMMENT '近一个月本人查询计数',
-    pboc_inq_cnt_12m BIGINT COMMENT '查询计数_12个月',
-    inq_miccredit_org_3 BIGINT COMMENT '近3个月查询机构为小额贷款公司消费金融公司查询机构数',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='征信数据表08-余额比例及逾期统计';
@@ -464,10 +460,13 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_08 (
 -- 表9：查询信息2（字段401-450）
 CREATE TABLE IF NOT EXISTS pboc_credit_info_09 (
     id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
+    pboc_inq_sf_ct1m BIGINT COMMENT '近一个月本人查询计数',
+    pboc_inq_cnt_12m BIGINT COMMENT '查询计数_12个月',
+    inq_miccredit_org_3 BIGINT COMMENT '近3个月查询机构为小额贷款公司消费金融公司查询机构数',
     inq_cnt_1m_nobank BIGINT COMMENT '近1个月查询次数非银',
     pboc_inqr1_cnt_7d BIGINT COMMENT '贷款审批查询计数_7天',
     pboc_inqr1_cnt_14d BIGINT COMMENT '贷款审批查询计数_14天',
-    pboc_inqr1_cnt_1m_2 BIGINT COMMENT '贷款审批查询计数_1个月',
+    pboc_inqr1_cnt_1m_404 BIGINT COMMENT '贷款审批查询计数_1个月',
     pboc_inqr1_ogcnt_7d BIGINT COMMENT '贷款审批查询机构计数_7天',
     pboc_inqr1_ogcnt_14d BIGINT COMMENT '贷款审批查询机构计数_14天',
     pboc_inqr1_ogcnt_1m BIGINT COMMENT '贷款审批查询机构计数_1个月',
@@ -511,9 +510,6 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_09 (
     pboc_inqr1_cnt_12m BIGINT COMMENT '贷款审批查询计数_12个月',
     pboc_inqr1_cnt_3m BIGINT COMMENT '贷款审批查询计数_3个月',
     pboc_inqog3_ogcnt_12m BIGINT COMMENT '小额贷款公司查询计数_12个月',
-    pboc_inqog2_ogcnt_12m BIGINT COMMENT '消费金融公司查询计数_12个月',
-    pboc_inqr3_ogcnt_12m BIGINT COMMENT '担保资格审查查询机构计数_12个月',
-    pboc_inqr1_cnt_6m BIGINT COMMENT '贷款审批查询计数_6个月',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='征信数据表09-查询信息2';
@@ -521,23 +517,26 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_09 (
 -- 表10：查询信息3及地址信息（字段451-500）
 CREATE TABLE IF NOT EXISTS pboc_credit_info_10 (
     id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
+    pboc_inqog2_ogcnt_12m BIGINT COMMENT '消费金融公司查询计数_12个月',
+    pboc_inqr3_ogcnt_12m BIGINT COMMENT '担保资格审查查询机构计数_12个月',
+    pboc_inqr1_cnt_6m BIGINT COMMENT '贷款审批查询计数_6个月',
     pboc_inqr2_cnt_6m BIGINT COMMENT '信用卡审批查询计数_6个月',
     pboc_inqr3_cnt_6m BIGINT COMMENT '担保资格审查查询计数_6个月',
     pboc_inqr1_cnt_24m BIGINT COMMENT '贷款审批查询计数_24个月',
     inq_loan_org_cnt_6m BIGINT COMMENT '近6个月贷款查询机构数',
-    self_inquiry_times_2 BIGINT COMMENT '本人查询次数',
+    self_inquiry_times_455 BIGINT COMMENT '本人查询次数',
     inq_org_cnt_6m BIGINT COMMENT '近6个月查询机构数',
-    pboc_inq_ogcnt_24m_2 BIGINT COMMENT '查询机构计数_24个月',
+    pboc_inq_ogcnt_24m_457 BIGINT COMMENT '查询机构计数_24个月',
     pboc_inqog1_ogcnt_6m BIGINT COMMENT '商业银行查询机构计数_6个月',
     inq_loan_cnt_6m BIGINT COMMENT '近6个月贷款查询次数',
     pboc_inqog2_ogcnt_3m BIGINT COMMENT '消费金融公司查询机构计数_3个月',
     pboc_inqr3_ogcnt_6m BIGINT COMMENT '担保资格审查查询机构计数_6个月',
-    inq_org_cnt_1y_2 BIGINT COMMENT '近12个月查询机构数',
+    inq_org_cnt_1y_462 BIGINT COMMENT '近12个月查询机构数',
     inq_cnt_nobank_6m BIGINT COMMENT '近6个月非银行查询次数',
-    inq_no_fund_org_2 BIGINT COMMENT '近1年查询未放款机构数',
+    inq_no_fund_org_464 BIGINT COMMENT '近1年查询未放款机构数',
     pboc_addr_hit_zz BIGINT COMMENT '历史居住状态命中自置',
     pboc_addr_cnt_3m BIGINT COMMENT '3个月内更新居住地址计数',
-    CLOSE_BALANCE VARCHAR(255) COMMENT '有未结清的到期贷款和到到期对外担保贷款-贷款',
+    CLOSE_BALANCE_467 VARCHAR(255) COMMENT '有未结清的到期贷款和到到期对外担保贷款-贷款',
     close_loan_amount_30d VARCHAR(255) COMMENT '未来30天内贷款到期金额',
     close_loan_amount_60d VARCHAR(255) COMMENT '未来60天内贷款到期金额',
     close_loan_amount_90d VARCHAR(255) COMMENT '未来90天内贷款到期金额',
@@ -553,8 +552,8 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_10 (
     onloan_xf_crdamt_avg VARCHAR(255) COMMENT '在贷消费金融平均授信金额',
     onloan_grxf_crdamt_max VARCHAR(255) COMMENT '在贷消费贷款单笔最大授信金额',
     onloan_grxf_crdamt_min VARCHAR(255) COMMENT '在贷消费贷款单笔最小授信金额',
-    onloan_grxf_crdamt_avg_2 VARCHAR(255) COMMENT '在贷消费贷款平均授信金额',
-    pboc_od_ac_mamt_all_2 VARCHAR(255) COMMENT '信贷逾期单月最高逾期总额',
+    onloan_grxf_crdamt_avg_483 VARCHAR(255) COMMENT '在贷消费贷款平均授信金额',
+    pboc_od_ac_mamt_all_484 VARCHAR(255) COMMENT '信贷逾期单月最高逾期总额',
     last6m_person_loan_crdamt_max VARCHAR(255) COMMENT '近6个月发放的经营性贷款最大金额',
     last6m_person_loan_crdamt_min VARCHAR(255) COMMENT '近6个月发放的经营性贷款最小金额',
     last6m_person_loan_crdamt_avg VARCHAR(255) COMMENT '近6个月发放的经营性贷款平均金额',
@@ -568,9 +567,6 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_10 (
     LOAN_AMOUNT_PBOC VARCHAR(255) COMMENT '贷款总额度',
     LOAN_USED_AMOUNT VARCHAR(255) COMMENT '贷款使用额度',
     pboc_rp_lt1_tbl VARCHAR(255) COMMENT '担保责任-账户总余额',
-    pboc_cc2_cur_avusd6 VARCHAR(255) COMMENT '未销户贷记卡近6月平均余额',
-    pboc_rp_lt1_tbl_2 VARCHAR(255) COMMENT '担保责任-账户总余额',
-    pboc_d1_tlamt_12m VARCHAR(255) COMMENT '贷款总额度_12个月',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='征信数据表10-查询信息3及地址信息';
@@ -578,6 +574,9 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_10 (
 -- 表11：额度及账户统计（字段501-550）
 CREATE TABLE IF NOT EXISTS pboc_credit_info_11 (
     id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
+    pboc_cc2_cur_avusd6 VARCHAR(255) COMMENT '未销户贷记卡近6月平均余额',
+    pboc_rp_lt1_tbl_499 VARCHAR(255) COMMENT '担保责任-账户总余额',
+    pboc_d1_tlamt_12m VARCHAR(255) COMMENT '贷款总额度_12个月',
     pboc_d1_tlamt_24m VARCHAR(255) COMMENT '贷款总额度_24个月',
     pboc_marriage VARCHAR(255) COMMENT '婚姻状况',
     large_amt_balance_10w_1mth_future VARCHAR(255) COMMENT '未来1个月有大额到期金额合计（大额：到期还款金额≥10万）',
@@ -605,7 +604,7 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_11 (
     LOAN_ORG_KEEP_BALANCE_RATE DOUBLE COMMENT '续贷负债占比',
     last6m_person_loan_cnt BIGINT COMMENT '近6个月发放的经营贷款笔数',
     last12m_person_loan_cnt BIGINT COMMENT '近12个月发放的经营贷款笔数',
-    last12m_person_loan_org_cnt BIGINT COMMENT '近12个月发放的经营贷款机构数',
+    last12m_person_loan_org_cnt_528 BIGINT COMMENT '近12个月发放的经营贷款机构数',
     large_amt_cnt_10w_1mth_future BIGINT COMMENT '未来1个月有大额到期笔数（大额：到期还款金额≥10万）',
     large_amt_cnt_10w_2mth_future BIGINT COMMENT '未来2个月有大额到期笔数（大额：到期还款金额≥10万）',
     large_amt_cnt_1mth_future BIGINT COMMENT '未来1个月有大额到期笔数（大额：到期还款金额≥20万）',
@@ -615,19 +614,16 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_11 (
     INQ_LOAN_ORG_6 BIGINT COMMENT '近6个月内不同机构查询次数（"贷款审批"、"信用卡审批"、"担保资格"）',
     INQ_MICCREDITXT_ORG_12 BIGINT COMMENT '近12个月小贷、消金、信托查询机构数',
     inq_no_fund_org_3m BIGINT COMMENT '近3个月查询未放款机构数',
-    inq_miccreditxt_org_12_2 BIGINT COMMENT '近12个月小贷、消金、信托、担保查询机构数',
+    inq_miccreditxt_org_12_538 BIGINT COMMENT '近12个月小贷、消金、信托、担保查询机构数',
     pboc_inq_lni_ct1m BIGINT COMMENT '近一个月贷款审批查询机构计数',
     pboc_inq_cci_ct1m BIGINT COMMENT '近一个月信用卡审批查询机构计数',
-    pboc_inq_cnt_3m_2 BIGINT COMMENT '查询计数_3个月',
-    pboc_inq_cnt_6m_2 BIGINT COMMENT '查询计数_6个月',
+    pboc_inq_cnt_3m_541 BIGINT COMMENT '查询计数_3个月',
+    pboc_inq_cnt_6m_542 BIGINT COMMENT '查询计数_6个月',
     inq_fund_org_3mth_rate BIGINT COMMENT '近3个月贷款获批率',
     inq_fund_org_6mth_rate BIGINT COMMENT '近6个月贷款获批率',
-    inq_no_fund_org_6m_diff_2 BIGINT COMMENT '近180天查询未放款次数增长',
+    inq_no_fund_org_6m_diff_545 BIGINT COMMENT '近180天查询未放款次数增长',
     newest_dflt_to_now_mon BIGINT COMMENT '最近一次逾期距今月份数',
     pboc_mob_cnt_his BIGINT COMMENT '历史使用手机号码计数',
-    repayment_record_6m BIGINT COMMENT '近6个月经营性贷款还款履约进度（Σ有余额且未逾期的贷款中已还款期数/Σ总应还期数）',
-    new_loan_org_3m BIGINT COMMENT '近3个月新增放款的经营性贷款机构数（是否通过多机构融资维持经营）',
-    new_inq_noloan_org_cnt BIGINT COMMENT '我司放款后新增贷款审批&担保查询但未放款机构数',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='征信数据表11-额度及账户统计';
@@ -635,6 +631,9 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_11 (
 -- 表12：新增负债及还款信息（字段551-600）
 CREATE TABLE IF NOT EXISTS pboc_credit_info_12 (
     id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
+    repayment_record_6m BIGINT COMMENT '近6个月经营性贷款还款履约进度（Σ有余额且未逾期的贷款中已还款期数/Σ总应还期数）',
+    new_loan_org_3m BIGINT COMMENT '近3个月新增放款的经营性贷款机构数（是否通过多机构融资维持经营）',
+    new_inq_noloan_org_cnt BIGINT COMMENT '我司放款后新增贷款审批&担保查询但未放款机构数',
     new_inq_org_cnt BIGINT COMMENT '我司放款后新增贷款审批&担保查询机构数',
     card_amount_lower_cnt_1m BIGINT COMMENT '近1个月信用卡授信额度调降次数',
     card_amount_lower_amount_1m VARCHAR(255) COMMENT '近1个月信用卡授信额度调降金额',
@@ -673,26 +672,26 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_12 (
     card_overdue_balance VARCHAR(255) COMMENT '征信查询中信用卡逾期总余额',
     card_overdue_cnt BIGINT COMMENT '征信查询中信用卡逾期总笔数',
     card_overdue_max BIGINT COMMENT '征信查询中信用卡逾期最大期数',
-    diya_loan_amount_2 VARCHAR(255) COMMENT '征信查询中抵押贷款总授信余额',
-    diya_loan_amount_3 VARCHAR(255) COMMENT '征信查询中抵押贷款余额',
-    diya_loan_balance_2 BIGINT COMMENT '征信查询中抵押贷款笔数',
+    diya_loan_amount_593 VARCHAR(255) COMMENT '征信查询中抵押贷款总授信余额',
+    diya_loan_amount_594 VARCHAR(255) COMMENT '征信查询中抵押贷款余额',
+    diya_loan_balance_595 BIGINT COMMENT '征信查询中抵押贷款笔数',
     diya_loan_overdue_amount VARCHAR(255) COMMENT '征信查询中抵押贷款逾期总授信余额',
     diya_loan_overdue_balance VARCHAR(255) COMMENT '征信查询中抵押贷款逾期总余额',
     diya_loan_overdue_cnt BIGINT COMMENT '征信查询中抵押贷款逾期总笔数',
     diya_loan_overdue_max BIGINT COMMENT '征信查询中抵押贷款逾期最大期数',
     loan_credit_amount VARCHAR(255) COMMENT '征信查询中信用贷款总授信余额',
     loan_credit_cnt BIGINT COMMENT '征信查询中信用贷款笔数',
-    loan_credit_overdue_amount VARCHAR(255) COMMENT '征信查询中信用贷款逾期总授信余额',
-    loan_credit_overdue_balance VARCHAR(255) COMMENT '征信查询中信用贷款逾期总余额',
-    loan_credit_overdue_cnt BIGINT COMMENT '征信查询中信用贷款逾期总笔数',
-    loan_credit_overdue_max BIGINT COMMENT '征信查询中信用贷款逾期最大期数',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='征信数据表12-新增负债及还款信息';
 
--- 表13：担保贷款及汇总信息（字段601-625）
+-- 表13：担保贷款及汇总信息（字段601-621，注：原序号576-579缺失）
 CREATE TABLE IF NOT EXISTS pboc_credit_info_13 (
     id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
+    loan_credit_overdue_amount VARCHAR(255) COMMENT '征信查询中信用贷款逾期总授信余额',
+    loan_credit_overdue_balance VARCHAR(255) COMMENT '征信查询中信用贷款逾期总余额',
+    loan_credit_overdue_cnt BIGINT COMMENT '征信查询中信用贷款逾期总笔数',
+    loan_credit_overdue_max BIGINT COMMENT '征信查询中信用贷款逾期最大期数',
     loan_guar_amount VARCHAR(255) COMMENT '征信查询中担保贷款总授信余额',
     loan_guar_balance VARCHAR(255) COMMENT '征信查询中担保贷款余额',
     loan_guar_cnt BIGINT COMMENT '征信查询中担保贷款笔数',
@@ -716,8 +715,3 @@ CREATE TABLE IF NOT EXISTS pboc_credit_info_13 (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='征信数据表13-担保贷款及汇总信息';
-
--- 创建索引（可选，根据实际查询需求添加）
--- 示例：为每个表的常用查询字段创建索引
--- ALTER TABLE pboc_credit_info_01 ADD INDEX idx_pboc_report_time (pboc_report_time);
--- ALTER TABLE pboc_credit_info_05 ADD INDEX idx_pboc_census_district_id (pboc_census_district_id);
